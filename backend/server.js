@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const mongoose = require('mongoose');
 
 const connectDB = require('./config/db');
 const loggerMiddleware = require('./middleware/loggerMiddleware');
@@ -46,9 +47,12 @@ app.use(express.urlencoded({ extended: true }));
 
 // Health Check Endpoint
 app.get('/api/health', (req, res) => {
+  const readyState = mongoose.connection.readyState;
   res.status(200).json({
     success: true,
     message: 'Canteen Pre-Order Management System API is running',
+    dbConnected: readyState === 1,
+    database: mongoose.connection.name || null,
     timestamp: new Date().toISOString(),
   });
 });

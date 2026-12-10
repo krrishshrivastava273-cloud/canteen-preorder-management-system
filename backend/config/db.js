@@ -10,8 +10,18 @@ const connectDB = async () => {
     process.env.MONGO_URI ||
     'mongodb://127.0.0.1:27017/canteen_preorder_db';
 
+  const connectOptions = {};
   try {
-    const conn = await mongoose.connect(mongoUri);
+    const parsed = new URL(mongoUri);
+    if (!parsed.pathname || parsed.pathname === '/') {
+      connectOptions.dbName = 'canteen_preorder_db';
+    }
+  } catch {
+    connectOptions.dbName = 'canteen_preorder_db';
+  }
+
+  try {
+    const conn = await mongoose.connect(mongoUri, connectOptions);
     console.log(`MongoDB Connected: ${conn.connection.host}/${conn.connection.name}`);
     return conn;
   } catch (error) {
