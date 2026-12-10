@@ -1,0 +1,66 @@
+$kind: http-request
+name: "REQUEST 3: ADD FOOD"
+url: "{{baseUrl}}/api/foods"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Veg Burger",
+      "description": "Fresh vegetable burger",
+      "price": 60,
+      "category": "Snacks",
+      "availability": true
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get('adminToken')) {
+          pm.sendRequest({
+              url: pm.environment.get('baseUrl') + '/api/auth/login',
+              method: 'POST',
+              header: { 'Content-Type': 'application/json' },
+              body: {
+                  mode: 'raw',
+                  raw: JSON.stringify({ email: 'admin@canteen.com', password: 'password123' })
+              }
+          }, function (err, res) {
+              if (!err && res && res.code === 200) {
+                  const data = res.json();
+                  if (data && data.token) {
+                      pm.environment.set('adminToken', data.token);
+                  }
+              }
+          });
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 201 Created', function () {
+          pm.response.to.have.status(201);
+      });
+      pm.test('Response is valid JSON', function () {
+          pm.response.to.be.json;
+      });
+      const jsonData = pm.response.json();
+      pm.test('Food document inserted into MongoDB and foodId saved', function () {
+          pm.expect(jsonData.success).to.eql(true);
+          pm.expect(jsonData.message).to.include('created');
+          pm.expect(jsonData.food).to.be.an('object');
+          pm.expect(jsonData.food._id).to.be.a('string').and.not.empty;
+          pm.expect(jsonData.food.name).to.eql('Veg Burger');
+          pm.expect(jsonData.food.price).to.eql(60);
+          pm.expect(jsonData.food.category).to.eql('Snacks');
+          pm.expect(jsonData.food.availability).to.eql(true);
+      });
+      if (jsonData.food && jsonData.food._id) {
+          pm.environment.set('foodId', jsonData.food._id);
+      }
+    language: text/javascript
+order: 3000

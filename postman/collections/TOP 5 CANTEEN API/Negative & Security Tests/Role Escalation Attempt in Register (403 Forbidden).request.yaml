@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Escalation Attacker",
+      "email": "attacker_{{$timestamp}}@canteen.com",
+      "password": "Test@12345",
+      "role": "admin"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 403 Forbidden', function () {
+          pm.response.to.have.status(403);
+      });
+      pm.test('Admin registration without secret is blocked', function () {
+          pm.expect(pm.response.json().success).to.eql(false);
+      });
+    language: text/javascript
+order: 6000

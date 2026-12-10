@@ -1,0 +1,26 @@
+$kind: http-request
+name: "REQUEST 4: GET ALL FOOD"
+url: "{{baseUrl}}/api/foods"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200 OK', function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test('Response is valid JSON', function () {
+          pm.response.to.be.json;
+      });
+      const jsonData = pm.response.json();
+      pm.test('Actual food records retrieved from MongoDB', function () {
+          pm.expect(jsonData.success).to.eql(true);
+          pm.expect(jsonData.foods).to.be.an('array').and.not.empty;
+          pm.expect(jsonData.count).to.eql(jsonData.foods.length);
+          const createdId = pm.environment.get('foodId');
+          if (createdId) {
+              const found = jsonData.foods.some(f => f._id === createdId);
+              pm.expect(found).to.eql(true);
+          }
+      });
+    language: text/javascript
+order: 4000

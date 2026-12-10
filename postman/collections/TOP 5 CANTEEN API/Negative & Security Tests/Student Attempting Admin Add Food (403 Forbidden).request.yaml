@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{baseUrl}}/api/foods"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Student Hack Item",
+      "description": "Student trying admin route",
+      "price": 50,
+      "category": "Snacks"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{studentToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 403 Forbidden', function () {
+          pm.response.to.have.status(403);
+      });
+      pm.test('Student blocked from admin operation', function () {
+          pm.expect(pm.response.json().success).to.eql(false);
+      });
+    language: text/javascript
+order: 5000

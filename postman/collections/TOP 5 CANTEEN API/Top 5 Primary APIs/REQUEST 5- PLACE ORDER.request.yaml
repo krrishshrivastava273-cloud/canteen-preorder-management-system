@@ -1,0 +1,45 @@
+$kind: http-request
+name: "REQUEST 5: PLACE ORDER"
+url: "{{baseUrl}}/api/orders"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "items": [
+        {
+          "foodId": "{{foodId}}",
+          "quantity": 2
+        }
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{studentToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 201 Created', function () {
+          pm.response.to.have.status(201);
+      });
+      pm.test('Response is valid JSON', function () {
+          pm.response.to.be.json;
+      });
+      const jsonData = pm.response.json();
+      pm.test('Order saved in MongoDB with backend-calculated totalPrice', function () {
+          pm.expect(jsonData.success).to.eql(true);
+          pm.expect(jsonData.message).to.include('Order placed');
+          pm.expect(jsonData.order).to.be.an('object');
+          pm.expect(jsonData.order._id).to.be.a('string').and.not.empty;
+          pm.expect(jsonData.order.status).to.eql('Pending');
+          pm.expect(jsonData.order.quantity).to.eql(2);
+          pm.expect(jsonData.order.totalPrice).to.eql(120);
+      });
+      if (jsonData.order && jsonData.order._id) {
+          pm.environment.set('orderId', jsonData.order._id);
+      }
+    language: text/javascript
+order: 5000

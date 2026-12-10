@@ -1,0 +1,43 @@
+$kind: http-request
+name: "REQUEST 1: REGISTER STUDENT"
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Test Student",
+      "email": "{{studentEmail}}",
+      "password": "Test@12345"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      const uniqueEmail = `test_student_${Date.now()}@canteen.com`;
+      pm.environment.set('studentEmail', uniqueEmail);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 201 Created', function () {
+          pm.response.to.have.status(201);
+      });
+      pm.test('Response is valid JSON', function () {
+          pm.response.to.be.json;
+      });
+      const jsonData = pm.response.json();
+      pm.test('Student registered in MongoDB without exposing password', function () {
+          pm.expect(jsonData.success).to.eql(true);
+          pm.expect(jsonData.message).to.include('registered');
+          pm.expect(jsonData.user).to.be.an('object');
+          pm.expect(jsonData.user._id).to.be.a('string').and.not.empty;
+          pm.expect(jsonData.user.email).to.eql(pm.environment.get('studentEmail'));
+          pm.expect(jsonData.user.role).to.eql('student');
+          pm.expect(jsonData.user).to.not.have.property('password');
+      });
+      if (jsonData.user && jsonData.user.email) {
+          pm.environment.set('studentEmail', jsonData.user.email);
+      }
+    language: text/javascript
+order: 1000

@@ -1,0 +1,31 @@
+$kind: http-request
+url: "{{baseUrl}}/api/orders"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "items": [
+        {
+          "foodId": "{{foodId}}",
+          "quantity": 0
+        }
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{studentToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 400 Bad Request', function () {
+          pm.response.to.have.status(400);
+      });
+      pm.test('Invalid order quantity is rejected', function () {
+          pm.expect(pm.response.json().success).to.eql(false);
+      });
+    language: text/javascript
+order: 8000

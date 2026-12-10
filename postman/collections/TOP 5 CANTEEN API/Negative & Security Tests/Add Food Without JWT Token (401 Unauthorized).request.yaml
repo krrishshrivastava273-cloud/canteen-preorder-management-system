@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/foods"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Unauthorized Item",
+      "description": "No token provided",
+      "price": 50,
+      "category": "Snacks"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 401 Unauthorized', function () {
+          pm.response.to.have.status(401);
+      });
+      pm.test('Missing token rejected', function () {
+          pm.expect(pm.response.json().success).to.eql(false);
+      });
+    language: text/javascript
+order: 4000

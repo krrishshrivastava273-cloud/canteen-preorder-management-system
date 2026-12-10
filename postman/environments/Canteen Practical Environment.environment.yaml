@@ -1,0 +1,14 @@
+name: Canteen Practical Environment
+values:
+  - key: baseUrl
+    value: 'http://localhost:5001'
+  - key: studentEmail
+    value: ''
+  - key: studentToken
+    value: ''
+  - key: adminToken
+    value: ''
+  - key: foodId
+    value: ''
+  - key: orderId
+    value: ''

@@ -1,0 +1,3 @@
+$kind: collection
+description: Explicit Admin Login and negative/security test cases for thorough verification.
+order: 2000
