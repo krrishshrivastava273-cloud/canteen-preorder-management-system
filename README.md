@@ -1,6 +1,44 @@
 # Canteen Pre-Order Management System
 
-A full-stack **Canteen Pre-Order Management System** built with **MongoDB, Express.js, React.js, and Node.js**, featuring JWT authentication, bcrypt password hashing, role-based access control (`student` and `admin`), all five required Express middleware layers, a complete Postman collection & local environment, and a responsive React frontend.
+A full-stack **Canteen Pre-Order Management System** built with **MongoDB, Express.js, React.js, and Node.js**, featuring JWT authentication, bcrypt password hashing, role-based access control (`student` and `admin`), all five required Express middleware layers, a complete Postman collection & environment suite, and a responsive React frontend.
+
+---
+
+## Features
+
+### Student Features
+- Register & login with JWT authentication (`bcrypt` password hashing).
+- Browse canteen food menu by category and search query.
+- View individual food details and live availability.
+- Add items to cart and place pre-orders (prices & totals computed securely on the backend from MongoDB).
+- View personal order history and cancel eligible (`Pending` / `Accepted`) orders.
+
+### Admin Features
+- Secure role-protected Admin Dashboard (`403 Forbidden` for non-admin accounts).
+- Add, edit (name, price, availability), and delete food items.
+- View all student orders and update order lifecycle status (`Pending` → `Accepted` → `Preparing` → `Ready` → `Completed` / `Cancelled`).
+
+---
+
+## Technology Stack
+
+- **Frontend:** React.js (v18), Vite, Axios, Lucide Icons
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB & Mongoose (Local MongoDB & MongoDB Atlas ready)
+- **Security & Auth:** JSON Web Tokens (`jsonwebtoken`), `bcrypt`, CORS, `dotenv`
+- **API Testing:** Postman Collections & Environments
+
+---
+
+## Deployment Links
+
+- **GitHub Repository:** https://github.com/krrishshrivastava273-cloud/canteen-preorder-management-system
+- **Backend API (Render):** *Pending Render setup — deploy `backend/` with `render.yaml`*
+- **Frontend App (Vercel):** *Pending Vercel setup — deploy `frontend/` with `VITE_API_BASE_URL`*
+
+### Cloud Deployment Configuration
+- **Backend (Render):** Root Directory `backend`, Build `npm install`, Start `npm start`, Health Check `/api/health`, Environment Variables: `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`, `ADMIN_SECRET`, `CLIENT_URL`.
+- **Frontend (Vercel):** Root Directory `frontend`, Framework `Vite`, Build `npm run build`, Output `dist`, SPA rewrites via `frontend/vercel.json`, Environment Variable: `VITE_API_BASE_URL`.
 
 ---
 
@@ -48,7 +86,13 @@ A full-stack **Canteen Pre-Order Management System** built with **MongoDB, Expre
 │   └── vite.config.js
 ├── postman/
 │   ├── Canteen_API_Collection.json
-│   └── Canteen_Local_Environment.json
+│   ├── Canteen_Local_Environment.json
+│   ├── Top_5_Canteen_APIs.postman_collection.json
+│   ├── Canteen_Practical_Environment.postman_environment.json
+│   ├── API_AUTHENTICITY_AUDIT.md
+│   ├── API_TEST_REPORT.md
+│   └── EXAM_DEMONSTRATION_GUIDE.md
+├── render.yaml
 └── README.md
 ```
 
