@@ -146,9 +146,10 @@ npm run dev
 ```
 Open `http://localhost:5173` in your browser.
 
-Default demo accounts seeded on first run:
-- **Student:** `student@canteen.com` / `password123`
-- **Admin:** `admin@canteen.com` / `password123`
+> **Development-Only Demo Accounts (`NODE_ENV !== 'production'`):**
+> In local development only, `backend/utils/seedData.js` seeds convenience test accounts when absent (these are **never** seeded when `NODE_ENV=production`):
+> - **Student (dev only):** `student@canteen.com` / `password123`
+> - **Admin (dev only):** `admin@canteen.com` / `password123`
 
 ---
 

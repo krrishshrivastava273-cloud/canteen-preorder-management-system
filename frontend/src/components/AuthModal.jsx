@@ -141,27 +141,29 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
           </button>
         </form>
 
-        <div style={{ marginTop: '1rem', paddingTop: '0.85rem', borderTop: '1px solid var(--border)' }}>
-          <p className="muted" style={{ marginBottom: '0.5rem' }}>Quick Demo Fill:</p>
-          <div style={{ display: 'flex', gap: '0.5rem' }}>
-            <button
-              type="button"
-              className="btn btn-outline"
-              style={{ flex: 1, fontSize: '0.8rem' }}
-              onClick={() => fillDemo('student@canteen.com', 'password123')}
-            >
-              Student Demo
-            </button>
-            <button
-              type="button"
-              className="btn btn-outline"
-              style={{ flex: 1, fontSize: '0.8rem' }}
-              onClick={() => fillDemo('admin@canteen.com', 'password123')}
-            >
-              Admin Demo
-            </button>
+        {import.meta.env.DEV && (
+          <div style={{ marginTop: '1rem', paddingTop: '0.85rem', borderTop: '1px solid var(--border)' }}>
+            <p className="muted" style={{ marginBottom: '0.5rem' }}>Quick Demo Fill (Development Only):</p>
+            <div style={{ display: 'flex', gap: '0.5rem' }}>
+              <button
+                type="button"
+                className="btn btn-outline"
+                style={{ flex: 1, fontSize: '0.8rem' }}
+                onClick={() => fillDemo('student@canteen.com', 'password123')}
+              >
+                Student Demo
+              </button>
+              <button
+                type="button"
+                className="btn btn-outline"
+                style={{ flex: 1, fontSize: '0.8rem' }}
+                onClick={() => fillDemo('admin@canteen.com', 'password123')}
+              >
+                Admin Demo
+              </button>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
