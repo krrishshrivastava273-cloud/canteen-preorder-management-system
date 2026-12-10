@@ -1,6 +1,10 @@
 const mongoose = require('mongoose');
 
 const connectDB = async () => {
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection;
+  }
+
   const mongoUri =
     process.env.MONGODB_URI ||
     process.env.MONGO_URI ||
@@ -12,6 +16,9 @@ const connectDB = async () => {
     return conn;
   } catch (error) {
     console.error(`MongoDB Connection Error: ${error.message}`);
+    if (process.env.VERCEL) {
+      throw error;
+    }
     process.exit(1);
   }
 };
